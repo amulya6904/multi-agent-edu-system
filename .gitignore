@@ -1,0 +1,17 @@
+﻿# secrets
+.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# streamlit
+.streamlit/
+
+# IDE
+.vscode/
+
+# OS
+.DS_Store

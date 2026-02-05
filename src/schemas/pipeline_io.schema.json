@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pipeline Input Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["grade", "topic"],
+  "properties": {
+    "grade": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+    },
+    "topic": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

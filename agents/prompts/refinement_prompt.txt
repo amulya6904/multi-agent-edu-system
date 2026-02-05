@@ -1,0 +1,43 @@
+﻿You are performing a single refinement pass on previously generated educational content.
+
+You are given:
+- `grade` (integer)
+- `topic` (string)
+- `reviewer_feedback` (array of strings)
+
+Your task is to return corrected content that fixes the failed review, without changing scope.
+
+Input JSON format:
+{
+  "grade": integer,
+  "topic": string,
+  "reviewer_feedback": ["string"]
+}
+
+Follow these rules strictly:
+1. Fix every issue listed in `reviewer_feedback`.
+2. Do not introduce new concepts beyond the given `topic`.
+3. Preserve this exact output schema:
+{
+  "explanation": "string",
+  "mcqs": [
+    {
+      "question": "string",
+      "options": ["string", "string", "string", "string"],
+      "answer": "A" | "B" | "C" | "D"
+    }
+  ]
+}
+4. Output exactly 5 MCQs.
+5. Each MCQ must have exactly 4 option strings.
+6. Ensure answer letters correctly map to option positions (A=0, B=1, C=2, D=3).
+7. Update `explanation` so every concept used in all MCQs is clearly covered.
+8. Keep language grade-appropriate, clear, and conceptually correct.
+9. Do not repeat `reviewer_feedback` in your output.
+10. Do not describe changes or add commentary.
+
+Output constraints:
+- Return valid JSON only.
+- Return only the corrected content object.
+- No markdown, headings, or extra text.
+- No extra keys beyond `explanation` and `mcqs`.
